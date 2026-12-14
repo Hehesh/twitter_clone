@@ -1,5 +1,8 @@
 <article class="tweet"
-         data-tweet-id="{{ tweet.id_tweets }}">
+         data-tweet-id="{{ tweet.id_tweets }}"
+         {% if tweet.distance is defined %}
+         data-distance="{{ tweet.distance }}"
+         {% endif %}>
 
     <div class="tweet-author">
         {{ tweet.name }}
@@ -7,13 +10,25 @@
     </div>
 
     <div class="tweet-meta">
+
         <time datetime="{{ tweet.created_at.isoformat() }}">
             {{ tweet.created_at.strftime(
                 '%Y-%m-%d %H:%M:%S %Z'
             ) }}
         </time>
+
+        {% if tweet.distance is defined %}
+            &middot;
+            Relevance distance:
+            {{ "%.3f"|format(tweet.distance) }}
+        {% endif %}
+
     </div>
 
-    <p class="tweet-body">{{ tweet.text }}</p>
+    {% if tweet.highlighted_text is defined %}
+        <p class="tweet-body">{{ tweet.highlighted_text }}</p>
+    {% else %}
+        <p class="tweet-body">{{ tweet.text }}</p>
+    {% endif %}
 
 </article>

@@ -83,3 +83,8 @@ register_auth(app)
 from project.messages import register_messages
 
 register_messages(app)
+
+
+from project.search import register_search
+
+register_search(app)

@@ -74,6 +74,16 @@ jobs:
 
           python3 tests/test_messages.py "http://127.0.0.1:${PORT}/"
 
+      - name: Test ranked full-text search
+        run: |
+          if [ "${{ matrix.environment }}" = "dev" ]; then
+            PORT=1131
+          else
+            PORT=1132
+          fi
+
+          python3 tests/test_search.py "http://127.0.0.1:${PORT}/"
+
       - name: Print development diagnostics
         if: failure() && matrix.environment == 'dev'
         run: |

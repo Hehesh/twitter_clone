@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Search | Twitter Clone{% endblock %}
+
+{% block content %}
+
+<h1>Search messages</h1>
+
+<div class="form-panel">
+
+    <form method="get"
+          action="{{ url_for('search') }}">
+
+        <label for="q">Search query</label>
+
+        <input type="search"
+               id="q"
+               name="q"
+               value="{{ query }}"
+               maxlength="500"
+               placeholder="Search all messages">
+
+        <p>
+            <button type="submit">Search</button>
+        </p>
+
+    </form>
+
+    <p class="muted">
+        Results are ranked by relevance.
+        Use quotation marks to search for an exact phrase.
+    </p>
+
+</div>
+
+{% if error %}
+
+    <div class="flash" role="alert">
+        {{ error }}
+    </div>
+
+{% elif query %}
+
+    <p class="muted">
+        Search results for "{{ query }}"
+        &middot; Page {{ page }}
+    </p>
+
+    <section class="timeline">
+
+        {% for tweet in tweets %}
+            {% include "_tweet.html" %}
+        {% else %}
+            <div class="empty">
+                No matching messages found.
+            </div>
+        {% endfor %}
+
+    </section>
+
+    <div class="pagination">
+
+        <div>
+            {% if newer_url %}
+                <a class="button"
+                   rel="prev"
+                   href="{{ newer_url }}">
+                    &larr; Previous page
+                </a>
+            {% endif %}
+        </div>
+
+        <div>
+            {% if older_url %}
+                <a class="button"
+                   rel="next"
+                   href="{{ older_url }}">
+                    Next page &rarr;
+                </a>
+            {% endif %}
+        </div>
+
+    </div>
+
+{% endif %}
+
+{% endblock %}
