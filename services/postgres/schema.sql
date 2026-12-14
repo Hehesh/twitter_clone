@@ -110,6 +110,13 @@ CREATE INDEX IF NOT EXISTS search_words_trgm_idx
         word gist_trgm_ops
     );
 
+-- Restrict spelling candidates to sufficiently common words.
+CREATE INDEX IF NOT EXISTS search_words_common_trgm_idx
+    ON search_words USING gist (
+        word gist_trgm_ops(siglen=64)
+    )
+    WHERE frequency >= 5;
+
 ALTER SEQUENCE local_user_id_seq
     OWNED BY users.id_users;
 
