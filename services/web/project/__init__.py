@@ -1,6 +1,14 @@
-from flask import Flask, jsonify
+from flask import (
+    Flask,
+    jsonify,
+    redirect,
+    render_template,
+    request,
+    url_for,
+)
 
 from project.db import get_db, close_db
+from project.feed import get_feed
 
 
 app = Flask(__name__)
@@ -11,9 +19,19 @@ app.teardown_appcontext(close_db)
 
 @app.route("/")
 def home():
-    return jsonify(
-        application="Twitter Clone",
-        status="running",
+    try:
+        tweets, newer_url, older_url = get_feed()
+    except (ValueError, OverflowError):
+        return redirect(url_for("home"))
+
+    if not tweets and request.args.get("direction"):
+        return redirect(url_for("home"))
+
+    return render_template(
+        "index.html",
+        tweets=tweets,
+        newer_url=newer_url,
+        older_url=older_url,
     )
 
 
@@ -48,3 +66,10 @@ def health():
     result["status"] = "ok" if ready else "error"
 
     return jsonify(result), 200 if ready else 503
+
+
+@app.context_processor
+def navigation_context():
+    return {
+        "available_routes": app.view_functions.keys()
+    }

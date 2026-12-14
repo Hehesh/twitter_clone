@@ -1,0 +1,19 @@
+<article class="tweet"
+         data-tweet-id="{{ tweet.id_tweets }}">
+
+    <div class="tweet-author">
+        {{ tweet.name }}
+        <span class="muted">@{{ tweet.screen_name }}</span>
+    </div>
+
+    <div class="tweet-meta">
+        <time datetime="{{ tweet.created_at.isoformat() }}">
+            {{ tweet.created_at.strftime(
+                '%Y-%m-%d %H:%M:%S %Z'
+            ) }}
+        </time>
+    </div>
+
+    <p class="tweet-body">{{ tweet.text }}</p>
+
+</article>

@@ -168,4 +168,3 @@ SELECT (
 SQL
 
 echo "===== DATA GENERATION COMPLETE ====="
-

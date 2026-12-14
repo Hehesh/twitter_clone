@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>
+        {% block title %}Twitter Clone{% endblock %}
+    </title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: #202124;
+            background: #f6f7f9;
+            font-family: system-ui, sans-serif;
+            line-height: 1.5;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #dfe3e8;
+        }
+
+        nav {
+            max-width: 760px;
+            margin: auto;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .brand {
+            font-weight: 700;
+            color: #202124;
+            margin-right: auto;
+        }
+
+        a {
+            color: #245b9c;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 760px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 25px;
+            margin: 0 0 8px;
+        }
+
+        .muted {
+            color: #69727d;
+            font-size: 14px;
+        }
+
+        .timeline {
+            background: white;
+            border: 1px solid #dfe3e8;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .tweet {
+            padding: 18px 20px;
+            border-bottom: 1px solid #e7eaee;
+        }
+
+        .tweet:last-child {
+            border-bottom: 0;
+        }
+
+        .tweet-author {
+            font-weight: 650;
+        }
+
+        .tweet-meta {
+            color: #69727d;
+            font-size: 13px;
+            margin-top: 2px;
+        }
+
+        .tweet-body {
+            margin: 10px 0 0;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            gap: 12px;
+        }
+
+        .button, button {
+            display: inline-block;
+            background: white;
+            border: 1px solid #cbd2d9;
+            border-radius: 5px;
+            padding: 9px 14px;
+            cursor: pointer;
+            color: #245b9c;
+            font: inherit;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            font: inherit;
+            border: 1px solid #cbd2d9;
+            border-radius: 5px;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 5px;
+        }
+
+        .form-panel {
+            background: white;
+            padding: 24px;
+            border: 1px solid #dfe3e8;
+            border-radius: 8px;
+        }
+
+        .flash {
+            background: #eef4fa;
+            border: 1px solid #c8d9ec;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .empty {
+            padding: 30px;
+            color: #69727d;
+        }
+
+        mark {
+            background: #fff0a8;
+            color: inherit;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a class="brand" href="{{ url_for('home') }}">
+                Twitter Clone
+            </a>
+
+            <a href="{{ url_for('home') }}">Home</a>
+
+            {% if 'search' in available_routes %}
+                <a href="{{ url_for('search') }}">Search</a>
+            {% endif %}
+
+            {% if session.get('user_id') is not none %}
+
+                {% if 'create_message' in available_routes %}
+                    <a href="{{ url_for('create_message') }}">
+                        New message
+                    </a>
+                {% endif %}
+
+                {% if 'logout' in available_routes %}
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                {% endif %}
+
+            {% else %}
+
+                {% if 'login' in available_routes %}
+                    <a href="{{ url_for('login') }}">Login</a>
+                {% endif %}
+
+                {% if 'create_account' in available_routes %}
+                    <a href="{{ url_for('create_account') }}">
+                        Create account
+                    </a>
+                {% endif %}
+
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+
+        {% for category, message in
+            get_flashed_messages(with_categories=true) %}
+
+            <div class="flash {{ category }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+</body>
+</html>

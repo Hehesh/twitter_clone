@@ -1,0 +1,23 @@
+<div class="pagination">
+
+    <div>
+        {% if newer_url %}
+            <a class="button"
+               rel="prev"
+               href="{{ newer_url }}">
+                &larr; Newer messages
+            </a>
+        {% endif %}
+    </div>
+
+    <div>
+        {% if older_url %}
+            <a class="button"
+               rel="next"
+               href="{{ older_url }}">
+                Older messages &rarr;
+            </a>
+        {% endif %}
+    </div>
+
+</div>

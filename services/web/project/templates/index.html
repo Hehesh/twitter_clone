@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Twitter Clone{% endblock %}
+
+{% block content %}
+
+<h1>Timeline</h1>
+
+<div class="muted">
+    Most recent messages from all users
+</div>
+
+<section class="timeline">
+
+    {% for tweet in tweets %}
+        {% include "_tweet.html" %}
+    {% else %}
+        <div class="empty">
+            No messages have been posted yet.
+        </div>
+    {% endfor %}
+
+</section>
+
+{% include "_pagination.html" %}
+
+{% endblock %}

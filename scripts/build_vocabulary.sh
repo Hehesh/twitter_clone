@@ -72,4 +72,3 @@ ORDER BY word <-> 'databse'
 LIMIT 5;
 
 SQL
-

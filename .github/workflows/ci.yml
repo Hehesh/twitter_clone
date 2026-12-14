@@ -39,6 +39,21 @@ jobs:
           bash tests/test_infrastructure.sh \
             "${{ matrix.environment }}"
 
+      - name: Load test dataset
+        run: |
+          bash scripts/seed_demo.sh "${{ matrix.environment }}" small
+
+      - name: Test homepage and pagination
+        run: |
+          if [ "${{ matrix.environment }}" = "dev" ]; then
+            PORT=1131
+          else
+            PORT=1132
+          fi
+
+          python3 tests/test_homepage.py \
+            "http://127.0.0.1:${PORT}/"
+
       - name: Print development diagnostics
         if: failure() && matrix.environment == 'dev'
         run: |

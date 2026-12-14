@@ -131,7 +131,7 @@ on pushes and pull requests.
 - Database schema: implemented
 - Infrastructure tests: implemented
 - Test data loading: implemented
-- Homepage: pending
+- Homepage: implemented
 - Login and logout: pending
 - Account creation: pending
 - Message creation: pending
