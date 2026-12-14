@@ -1,5 +1,7 @@
 # Twitter Clone
 
+[![Docker Infrastructure Tests](https://github.com/Hehesh/twitter_clone/actions/workflows/ci.yml/badge.svg)](https://github.com/Hehesh/twitter_clone/actions/workflows/ci.yml)
+
 CSCI 143 — Final Project
 
 A Flask and PostgreSQL Twitter-style application with
@@ -82,6 +84,34 @@ database volumes.
 Do not use docker compose down -v unless you intend
 to delete the corresponding database.
 
+
+## Test data
+
+Generate a small reproducible development dataset
+containing 1,000 synthetic users and 10,000 tweets:
+
+    bash scripts/seed_demo.sh dev small
+
+Generate the spelling-suggestion vocabulary:
+
+    bash scripts/build_vocabulary.sh dev
+
+Generate a full-scale synthetic dataset containing
+1.1 million users and 2.2 million tweets:
+
+    bash scripts/seed_demo.sh prod full
+    bash scripts/build_vocabulary.sh prod
+
+The full-scale dataset is intended for final performance
+testing. Do not load it during routine development.
+
+Synthetic test records are generated locally and do not
+require downloading historical Twitter data.
+
+The data generator does not delete existing records.
+The vocabulary script rebuilds the spelling dictionary
+from the current messages.
+
 ## Tests
 
 Development infrastructure:
@@ -100,7 +130,7 @@ on pushes and pull requests.
 - Docker infrastructure: implemented
 - Database schema: implemented
 - Infrastructure tests: implemented
-- Test data loading: pending
+- Test data loading: implemented
 - Homepage: pending
 - Login and logout: pending
 - Account creation: pending
