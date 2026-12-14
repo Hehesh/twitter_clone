@@ -132,8 +132,8 @@ on pushes and pull requests.
 - Infrastructure tests: implemented
 - Test data loading: implemented
 - Homepage: implemented
-- Login and logout: pending
-- Account creation: pending
+- Login and logout: implemented
+- Account creation: implemented
 - Message creation: pending
 - Full-text search: pending
 - Spelling suggestions: pending

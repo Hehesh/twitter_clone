@@ -73,3 +73,8 @@ def navigation_context():
     return {
         "available_routes": app.view_functions.keys()
     }
+
+
+from project.auth import register_auth
+
+register_auth(app)

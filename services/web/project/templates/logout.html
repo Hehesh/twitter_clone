@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Logout | Twitter Clone{% endblock %}
+
+{% block content %}
+
+<h1>Logout</h1>
+
+<div class="form-panel">
+
+    {% if error %}
+        <div class="flash" role="alert">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <p>
+        You are signed in as
+        <strong>@{{ session.get('screen_name') }}</strong>.
+    </p>
+
+    <form method="post"
+          action="{{ url_for('logout') }}">
+
+        <input type="hidden"
+               name="_csrf_token"
+               value="{{ csrf_token() }}">
+
+        <button type="submit">Logout</button>
+
+        <a href="{{ url_for('home') }}"
+           class="button">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}
