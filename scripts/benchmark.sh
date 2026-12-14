@@ -204,24 +204,19 @@ ORDER BY r.distance, r.id_tweets DESC;
 
 \echo ===== TRIGRAM SPELLING LOOKUP =====
 
+SET pg_trgm.similarity_threshold = 0.30;
+
 EXPLAIN (ANALYZE, BUFFERS)
-WITH candidates AS MATERIALIZED (
-    SELECT
-        word,
-        frequency,
-        similarity(word, 'databse') AS score
-    FROM search_words
-    ORDER BY word <-> 'databse'
-    LIMIT 10
-)
-SELECT word, score, frequency
-FROM candidates
-WHERE score >= 0.30
-ORDER BY
-    score DESC,
-    frequency DESC,
-    word ASC
-LIMIT 1;
+SELECT
+    word,
+    frequency,
+    similarity(word, 'databse') AS score
+FROM search_words
+WHERE frequency >= 5
+  AND word % 'databse'
+  AND similarity(word, 'databse') >= 0.30
+ORDER BY frequency DESC, word ASC
+LIMIT 500;
 
 \echo ===== MATCH COUNTS =====
 
