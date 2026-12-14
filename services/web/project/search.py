@@ -9,6 +9,7 @@ from flask import (
 from markupsafe import Markup, escape
 
 from project.db import get_db
+from project.spelling import suggest_query
 
 
 PAGE_SIZE = 20
@@ -83,6 +84,9 @@ def search():
     except (ValueError, OverflowError):
         page = 1
 
+    suggestion = None
+    suggestion_url = None
+
     tweets = []
     error = None
     newer_url = None
@@ -110,6 +114,20 @@ def search():
             """, (query,))
 
             parsed = cursor.fetchone()["parsed"]
+
+            if page == 1:
+                suggestion = suggest_query(
+                    cursor,
+                    query,
+                )
+
+                if suggestion:
+                    suggestion_url = url_for(
+                        "search",
+                        q=suggestion,
+                        page=1,
+                    )
+
 
             if parsed:
 
@@ -170,6 +188,8 @@ def search():
 
     return render_template(
         "search.html",
+        suggestion=suggestion,
+        suggestion_url=suggestion_url,
         query=query,
         tweets=tweets,
         page=page,

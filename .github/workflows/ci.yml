@@ -84,6 +84,20 @@ jobs:
 
           python3 tests/test_search.py "http://127.0.0.1:${PORT}/"
 
+      - name: Build spelling vocabulary
+        run: |
+          bash scripts/build_vocabulary.sh "${{ matrix.environment }}"
+
+      - name: Test spelling suggestions
+        run: |
+          if [ "${{ matrix.environment }}" = "dev" ]; then
+            PORT=1131
+          else
+            PORT=1132
+          fi
+
+          python3 tests/test_spelling.py "http://127.0.0.1:${PORT}/"
+
       - name: Print development diagnostics
         if: failure() && matrix.environment == 'dev'
         run: |

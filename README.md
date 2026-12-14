@@ -136,7 +136,7 @@ on pushes and pull requests.
 - Account creation: implemented
 - Message creation: implemented
 - Full-text search: implemented
-- Spelling suggestions: pending
+- Spelling suggestions: implemented
 
 ## Prior coursework
 

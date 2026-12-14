@@ -33,6 +33,18 @@
 
 </div>
 
+{% if suggestion and suggestion_url %}
+
+    <div class="flash" id="spelling-suggestion">
+        Did you mean:
+        <a href="{{ suggestion_url }}"
+           id="spelling-suggestion-link">
+            <strong>{{ suggestion }}</strong>
+        </a>?
+    </div>
+
+{% endif %}
+
 {% if error %}
 
     <div class="flash" role="alert">
