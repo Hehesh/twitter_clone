@@ -78,3 +78,8 @@ def navigation_context():
 from project.auth import register_auth
 
 register_auth(app)
+
+
+from project.messages import register_messages
+
+register_messages(app)

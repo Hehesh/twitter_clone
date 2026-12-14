@@ -134,7 +134,7 @@ on pushes and pull requests.
 - Homepage: implemented
 - Login and logout: implemented
 - Account creation: implemented
-- Message creation: pending
+- Message creation: implemented
 - Full-text search: pending
 - Spelling suggestions: pending
 
