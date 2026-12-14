@@ -1,0 +1,32 @@
+name: twitter_clone_dev
+
+services:
+  web:
+    build: ./services/web
+    command: python manage.py run -h 0.0.0.0
+    volumes:
+      - ./services/web/:/usr/src/app/
+    ports:
+      - "127.0.0.1:1131:5000"
+    env_file:
+      - .env.dev
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    build: ./services/postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: twitter
+      POSTGRES_PASSWORD: twitter_dev
+      POSTGRES_DB: twitter_dev
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U twitter -d twitter_dev"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  postgres_data:

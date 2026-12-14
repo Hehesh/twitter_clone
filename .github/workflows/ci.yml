@@ -1,0 +1,64 @@
+name: Docker Infrastructure Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  infrastructure:
+    name: Infrastructure (${{ matrix.environment }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    strategy:
+      fail-fast: false
+      matrix:
+        environment:
+          - dev
+          - prod
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify Docker availability
+        run: |
+          docker --version
+          docker compose version
+
+      - name: Generate local environment configuration
+        run: |
+          bash scripts/setup_env.sh
+
+      - name: Build, start and test application
+        run: |
+          bash tests/test_infrastructure.sh \
+            "${{ matrix.environment }}"
+
+      - name: Print development diagnostics
+        if: failure() && matrix.environment == 'dev'
+        run: |
+          docker compose ps -a
+          docker compose logs --tail=100
+
+      - name: Print production diagnostics
+        if: failure() && matrix.environment == 'prod'
+        run: |
+          docker compose -f docker-compose.prod.yml ps -a
+          docker compose -f docker-compose.prod.yml logs --tail=100
+
+      - name: Clean up development environment
+        if: always() && matrix.environment == 'dev'
+        run: |
+          docker compose down -v --remove-orphans
+
+      - name: Clean up production environment
+        if: always() && matrix.environment == 'prod'
+        run: |
+          docker compose -f docker-compose.prod.yml \
+            down -v --remove-orphans
+
